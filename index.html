@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <title>Mahdi Arab — AI Engineering</title>
+    <meta name="description" content="Mahdi Arab’s personal portfolio and interactive AI lab.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Deferred scripts run in order after the document is parsed. -->
+    <script defer src="profile.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="finance-data.js"></script>
+    <script defer src="finance.js"></script>
+    <script defer src="explorer.js"></script>
+    <script defer src="skill-icons.js"></script>
+    <script defer src="profile-view.js"></script>
+    <script defer src="typing.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Header: the terminal logo returns home. The adjacent links scroll to section IDs. -->
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#home" aria-label="Mahdi Arab, home">
+          <b>&gt;_</b>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#lab">AI lab</a>
+          <a href="#skills">Skills</a>
+          <a href="#connect">Connect</a>
+        </nav>
+        <button class="find-button" id="open-find" aria-label="Search portfolio" aria-haspopup="dialog" aria-controls="finder">
+          <i aria-hidden="true"></i>
+          <span>Search</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <!-- Home: app.js draws and animates the canvas beside the profile. -->
+      <section class="wrap hero" id="home" aria-label="Portfolio home">
+        <div class="intro">
+          <div class="eyebrow"><i></i> PERSONAL PORTFOLIO</div>
+          <h1>Mahdi<br><span>Arab.</span></h1>
+          <div class="actions">
+            <a class="primary" href="#projects">Explore projects</a>
+            <a class="secondary" href="#connect">Connect</a>
+            <button class="cv-button" type="button" data-open-cv>View CV</button>
+          </div>
+        </div>
+        <figure class="stage">
+          <div class="windowbar">
+            <span class="dots">
+              <b></b>
+              <b></b>
+              <b></b>
+            </span>
+            <span>latent_space.py</span>
+            <span class="window-icon" aria-hidden="true">⌘</span>
+          </div>
+          <div class="viewport">
+            <canvas id="sculpture" role="img" aria-label="Rotating red wireframe torus knot"></canvas>
+            <span class="cross tl"></span>
+            <span class="cross tr"></span>
+            <span class="cross bl"></span>
+            <span class="cross br"></span>
+          </div>
+          <figcaption>
+            <span><i></i> PARAMETRIC MESH</span>
+            <button id="motion" aria-label="Pause mesh animation">Ⅱ Pause</button>
+          </figcaption>
+        </figure>
+      </section>
+      <!-- Projects: the selected notebook controls the Notebook, Output and Data views. -->
+      <section id="projects" class="projects">
+        <div class="wrap">
+          <div class="eyebrow"><i></i> QUANTITATIVE FINANCE</div>
+          <h2 class="section-title">Projects<span>.</span></h2>
+          <p class="section-copy">Explore the notebooks, their saved results and the data behind them.</p>
+          <div class="workbench finance-bench">
+            <div class="project-menu" aria-label="Choose a notebook">
+              <!-- finance.js builds these buttons from projects/. -->
+            </div>
+            <div class="workspace" id="notebook-view">
+              <small class="book-file" id="book-file"></small>
+              <h3 id="book-title"></h3>
+              <p id="book-desc"></p>
+              <!-- These controls cycle through the saved outputs without navigating away. -->
+              <div class="tools showcase-controls" role="group" aria-label="Project slideshow">
+                <button id="prev-project" type="button" aria-label="Previous project output">Previous</button>
+                <span id="project-position"></span>
+                <button id="next-project" type="button" aria-label="Next project output">Next</button>
+                <button id="toggle-slides" type="button">Pause slideshow</button>
+              </div>
+              <div class="book-tabs" role="group" aria-label="Notebook view">
+                <button data-tab="output" aria-pressed="true">Output</button>
+                <button data-tab="notebook" aria-pressed="false">Notebook</button>
+                <button data-tab="data" aria-pressed="false">Data</button>
+              </div>
+              <div class="tools downloads">
+                <button class="accent" id="get-notebook">Download .ipynb</button>
+                <button id="get-data">Download CSV</button>
+              </div>
+              <div id="book-content"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Lab: each card opens the same dialog with a different experiment. -->
+      <section class="labsection" id="lab">
+        <div class="wrap">
+          <div class="eyebrow"><i></i> INTERACTIVE EXPERIMENTS</div>
+          <h2 class="section-title">The AI lab<span>.</span></h2>
+          <p class="section-copy">Three small experiments. Change an input and see what happens.</p>
+          <div class="cards">
+            <button class="card" data-lab="vector">
+              <canvas aria-hidden="true" data-preview="vector"></canvas>
+              <span class="cardbody">
+                <small>LINEAR ALGEBRA</small>
+                <strong>Vector similarity</strong>
+                <span>Explore how direction affects similarity.</span>
+              </span>
+            </button>
+            <button class="card" data-lab="boundary">
+              <canvas aria-hidden="true" data-preview="boundary"></canvas>
+              <span class="cardbody">
+                <small>MACHINE LEARNING</small>
+                <strong>Decision boundaries</strong>
+                <span>Move the line between two classes.</span>
+              </span>
+            </button>
+            <button class="card" data-lab="activation">
+              <canvas aria-hidden="true" data-preview="activation"></canvas>
+              <span class="cardbody">
+                <small>NEURAL NETWORKS</small>
+                <strong>Activation functions</strong>
+                <span>Trace a signal through a sigmoid.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <section id="skills" class="technical-section" aria-labelledby="technical-title">
+        <div class="wrap">
+          <h2 id="technical-title" class="section-title">Technical Skills<span>.</span></h2>
+          <!-- Rendered from profile.technicalSkills so the printable CV stays in sync. -->
+          <div class="technical-groups" data-technical-skills></div>
+        </div>
+      </section>
+      <!-- Connect combines the contact buttons with profile details from profile.js. -->
+      <section id="connect" class="wrap connect-section" aria-labelledby="connect-title">
+        <div>
+          <h2 class="section-title" id="connect-title">Connect<span>.</span></h2>
+          <div class="socials" role="group" aria-label="Contact and CV">
+            <a id="contact-email" href="mailto:muddyded@gmail.com">Email: muddyded@gmail.com</a>
+            <button type="button" data-social="github" disabled>GitHub <small>Coming soon</small></button>
+            <button type="button" data-social="linkedin" disabled>LinkedIn <small>Coming soon</small></button>
+            <button class="cv-button" type="button" data-open-cv>View CV</button>
+          </div>
+        </div>
+        <div>
+          <dl>
+            <div>
+              <dt>University</dt>
+              <dd data-profile="university">Independent University Bangladesh</dd>
+            </div>
+            <div>
+              <dt>Degree field</dt>
+              <dd data-profile="degree">Computer Science Engineering</dd>
+            </div>
+          </dl>
+          <section class="skill-group" data-list="specializations">
+            <h3>Specializations</h3>
+            <ul></ul>
+          </section>
+          
+          <section class="skill-group" data-list="studying" hidden>
+            <h3>Currently studying</h3>
+            <ul></ul>
+          </section>
+
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span data-profile="name">Mahdi Arab</span>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
+    <dialog id="experiment" aria-labelledby="lab-title">
+      <div class="dialoghead">
+        <small>AI LAB</small>
+        <button id="close" aria-label="Close experiment">×</button>
+      </div>
+      <h2 id="lab-title"></h2>
+      <p id="explain"></p>
+      <canvas id="plot" role="img"></canvas>
+      <label for="param" id="parameter"></label>
+      <input id="param" type="range">
+      <output id="result" for="param"></output>
+    </dialog>
+    <dialog id="finder" aria-labelledby="finder-title">
+      <div class="dialoghead">
+        <h2 id="finder-title">Search portfolio</h2>
+        <button type="button" id="close-find" aria-label="Close search">×</button>
+      </div>
+      <label for="query">Page, notebook or experiment</label>
+      <input type="search" id="query" autocomplete="off" placeholder="Try “backtester”">
+      <div id="matches"></div>
+      <p id="empty-find" role="status" hidden>No matches. Try a project name or an algorithm.</p>
+    </dialog>
+    <!-- This dialog becomes the printable CV. CSS hides the site while printing it. -->
+    <dialog id="cv" aria-labelledby="cv-title">
+      <div class="dialoghead">
+        <span>Curriculum vitae</span>
+        <button id="close-cv" type="button" aria-label="Close CV">×</button>
+      </div>
+      <article class="cv-sheet">
+        <h2 id="cv-title" data-profile="name">Mahdi Arab</h2>
+        <p class="cv-role" data-profile="role">AI Engineering Specialist</p>
+        <h3>Education</h3>
+        <p><strong data-profile="degree">Computer Science Engineering</strong><br><span data-profile="university">Independent University Bangladesh</span></p>
+        <section class="skill-group" data-list="specializations">
+            <h3>Specializations</h3>
+            <ul></ul>
+          </section>
+        <section class="cv-technical"><h3>Technical Skills</h3><div class="technical-groups" data-technical-skills></div></section>
+        <section class="skill-group" data-list="studying" hidden>
+          <h3>Currently studying</h3>
+          <ul></ul>
+        </section>
+        <h3>Portfolio projects</h3>
+        <ul id="cv-projects"></ul>
+      </article>
+      <div class="tools">
+        <button type="button" class="accent" id="print-cv">Print / Save as PDF</button>
+      </div>
+    </dialog>
+  </body>
+</html>
